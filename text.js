@@ -16,8 +16,8 @@
     }
     return null;
   }
-  function show(n) {
-    var a = anchor(), nrows = tp.querySelectorAll('.r');
+  function show(n, first) {
+    var a = first ? null : anchor(), nrows = tp.querySelectorAll('.r');
     tp.setAttribute('data-show', n);
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === n)); });
     if (a && a.el.classList.contains('r')) {
@@ -27,7 +27,7 @@
   }
   /* English first, unless the reader's browser is set to Turkish */
   if (!/^tr/i.test(navigator.language || '')) {
-    btns.forEach(function (b) { if (tp.querySelector('.r [data-v="' + b.dataset.show + '"][lang="en"], .col[data-v="' + b.dataset.show + '"][lang="en"]')) { show(b.dataset.show); } });
+    btns.forEach(function (b) { if (tp.querySelector('.r [data-v="' + b.dataset.show + '"][lang="en"], .col[data-v="' + b.dataset.show + '"][lang="en"]')) { show(b.dataset.show, true); } });
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); }); });
 })();
