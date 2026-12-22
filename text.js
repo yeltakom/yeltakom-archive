@@ -25,5 +25,9 @@
       window.scrollBy(0, a.el.getBoundingClientRect().top - y - a.off);
     }
   }
+  /* English first, unless the reader's browser is set to Turkish */
+  if (!/^tr/i.test(navigator.language || '')) {
+    btns.forEach(function (b) { if (tp.querySelector('.r [data-v="' + b.dataset.show + '"][lang="en"], .col[data-v="' + b.dataset.show + '"][lang="en"]')) { show(b.dataset.show); } });
+  }
   btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); }); });
 })();

@@ -4,23 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search · Yelta Köm</title>
-
-<link rel="stylesheet" href="style.css?v=094c220d">
+<meta name="robots" content="noindex, follow">
+<meta property="og:site_name" content="Yelta Köm">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Search · Yelta Köm">
+<meta property="og:description" content="Yelta Köm is an artist working through spatial practices, trained as an architect and based in Berlin.">
+<meta property="og:url" content="https://yeltakom.github.io/yeltakom-archive/search.html">
+<meta property="og:image" content="https://yeltakom.github.io/yeltakom-archive/assets/og/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=0b9151b0">
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
-<p class="notice" role="note">This site is under construction: things may be missing or wrong. Last updated 30.11.2026.</p>
-<header class="bar" id="bar"><a class="mark" href="index.html">Yelta K&#246;m</a><nav aria-label="Sections"><a href="index.html" data-sec="all">All</a><a href="index.html#works" data-sec="works">Works</a><a href="index.html#texts" data-sec="texts">Texts</a><a href="index.html#talks" data-sec="talks">Talks</a><a href="index.html#workshops" data-sec="workshops">Workshops</a><a href="index.html#networks" data-sec="networks">Networks</a><a href="press.html">Press</a></nav></header>
-<script>(function(){var b=document.getElementById("bar");function s(){document.documentElement.style.setProperty("--barh",b.offsetHeight+"px");}s();window.addEventListener("resize",s);window.addEventListener("load",s);})();</script>
+<header class="top">
+<div class="top__bar"><p class="mark-h"><a class="mark" href="index.html">Yelta Köm</a></p><p class="statement">Yelta Köm is an artist working through spatial practices, trained as an architect and based in Berlin.</p><nav class="util" aria-label="About and search"><a href="about.html">About</a><a href="search.html" aria-current="page">Search</a></nav></div>
+<nav class="sections" aria-label="Sections"><a href="works.html">Works</a><a href="texts.html">Texts</a><a href="talks.html">Talks</a><a href="archive.html">Archive</a></nav>
+</header>
 <main id="main">
-<h1 class="pagehead">Search</h1>
-<p class="lede">Works, texts, talks, press, and the full text of every piece of writing.</p>
-<form class="bigsearch" role="search" onsubmit="return false"><label for="bq" class="vh">Search</label><input id="bq" type="search" placeholder="Search the archive" autocomplete="off" autofocus></form>
-<p id="scount" class="lede" aria-live="polite"></p>
+<div class="pagehead"><h1 class="h">Search</h1></div>
+<form class="find" id="sform" role="search"><label for="bq" class="sr">Search</label><input id="bq" name="q" type="search" placeholder="Works, texts, talks, press" autocomplete="off"><button type="submit">Search</button></form>
+<p id="scount" class="status" aria-live="polite">Searches titles, places, people and the full text of every piece of writing.</p>
 <div id="sres"></div>
 </main>
-<footer class="site"><div>Yelta Köm<br>Berlin</div><div>Represented by Versus Art Project, Istanbul</div><div>Exhibition design and scenography: <a href="https://noframe.studio">Studio No Frame &#8599;</a></div><div><a href="index.html#more">About</a> &#183; <a href="press.html">Press</a></div></footer>
-<script src="searchdata.js?v=41c30920"></script>
-<script src="search.js?v=4291179c"></script>
+<footer class="foot"><div>Yelta Köm, Berlin</div><div>Represented by Versus Art Project, Istanbul<br>Exhibition design and scenography: <a href="https://noframe.studio">Studio No Frame</a></div><nav aria-label="Footer"><a href="about.html">About</a><a href="press.html">Press</a><a href="archive.html">Archive</a></nav></footer>
+<script src="searchdata.js?v=21f919b8" defer></script>
+<script src="search.js?v=10707b72" defer></script>
 </body>
 </html>
