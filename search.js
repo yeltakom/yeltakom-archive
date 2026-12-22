@@ -64,7 +64,9 @@
       if (s) { hits.push({ doc: DOCS[i], s: s }); }
     }
     hits.sort(function (a, b) { return b.s - a.s || a.doc.d.t.localeCompare(b.doc.d.t); });
-    return hits;
+    /* a page is one result, even when its record and both languages of its text match */
+    var seen = {};
+    return hits.filter(function (h) { var k = h.doc.d.h; if (k !== 'press.html' && seen[k]) { return false; } seen[k] = 1; return true; });
   }
 
   function render(hits, terms, into, count, limit) {
@@ -74,7 +76,7 @@
       return;
     }
     count.textContent = hits.length + (hits.length === 1 ? ' result' : ' results');
-    var html = ['<ul class="slist results">'];
+    var html = ['<ul class="results">'];
     hits.slice(0, limit).forEach(function (h) {
       var d = h.doc.d;
       var sn = snippet(h.doc, terms);
@@ -85,7 +87,7 @@
     });
     html.push('</ul>');
     if (hits.length > limit) {
-      html.push('<p class="more">Showing the first ' + limit + ' of ' + hits.length + '.</p>');
+      html.push('<p class="status">Showing the first ' + limit + ' of ' + hits.length + '.</p>');
     }
     into.innerHTML = html.join('');
   }
@@ -104,6 +106,7 @@
     window.history.replaceState(null, '', u);
   }
 
+  document.getElementById('sform').addEventListener('submit', function (ev) { ev.preventDefault(); go(); });
   var timer;
   input.addEventListener('input', function () {
     clearTimeout(timer);
