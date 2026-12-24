@@ -1,5 +1,5 @@
-/* Text pages: on a phone a language tab chooses which version is shown.
-   Desktop shows both side by side and ignores the tabs (CSS decides, at 900px).
+/* Text pages in two languages: a tab chooses which one is shown. The page opens in English;
+   a reader whose browser is set to Turkish gets the Turkish original.
    When the tab changes, the paragraph at the top of the screen stays at the top. */
 (function () {
   var tp = document.querySelector('.tp');
@@ -16,8 +16,8 @@
     }
     return null;
   }
-  function show(n) {
-    var a = anchor(), nrows = tp.querySelectorAll('.r');
+  function show(n, first) {
+    var a = first ? null : anchor(), nrows = tp.querySelectorAll('.r');
     tp.setAttribute('data-show', n);
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === n)); });
     if (a && a.el.classList.contains('r')) {
@@ -25,9 +25,9 @@
       window.scrollBy(0, a.el.getBoundingClientRect().top - y - a.off);
     }
   }
-  /* English first, unless the reader's browser is set to Turkish */
-  if (!/^tr/i.test(navigator.language || '')) {
-    btns.forEach(function (b) { if (tp.querySelector('.r [data-v="' + b.dataset.show + '"][lang="en"], .col[data-v="' + b.dataset.show + '"][lang="en"]')) { show(b.dataset.show); } });
+  /* English first (the page is built that way), unless the reader's browser is set to Turkish */
+  if (/^tr/i.test(navigator.language || '')) {
+    btns.forEach(function (b) { if (tp.querySelector('.r [data-v="' + b.dataset.show + '"][lang="tr"], .col[data-v="' + b.dataset.show + '"][lang="tr"]')) { show(b.dataset.show, true); } });
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); }); });
 })();
